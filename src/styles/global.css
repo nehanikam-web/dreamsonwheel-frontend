@@ -535,3 +535,24 @@ input[type='range'] { width: 100%; accent-color: var(--orange); }
 .boot-logo { font-weight: 700; font-size: 1.15rem; letter-spacing: -0.2px; }
 .boot-logo b { color: var(--orange); }
 .boot-card .btn { margin-top: 8px; }
+
+
+/* ===== Swipe rows (horizontal scrolling cars) ===== */
+.car-scroller { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 14px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+.car-scroller > .car-card { flex: 0 0 300px; min-width: 0; scroll-snap-align: start; }
+.car-row { margin-bottom: 26px; }
+.car-row-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+.car-row-head h3 { font-size: 1.2rem; }
+.car-row-head .muted { font-size: 0.85rem; }
+@media (max-width: 640px) {
+  .car-scroller > .car-card { flex-basis: 82%; }
+}
+
+
+.listing > section { min-width: 0; }
+.car-row, .car-scroller { min-width: 0; max-width: 100%; }
+.car-scroller > .car-card { overflow: hidden; }
+.car-scroller .car-card-media { overflow: hidden; }
+@media (max-width: 900px) {
+  .listing > section { padding: 0 16px; }
+}

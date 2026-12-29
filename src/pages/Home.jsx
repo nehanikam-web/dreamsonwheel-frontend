@@ -6,9 +6,8 @@ import CarCard from '../components/CarCard';
 import Faq from '../components/Faq';
 import OfferCards from '../components/OfferCards';
 import IconByName from '../components/IconByName';
-import { Stars } from '../components/Rating';
 import { useApp } from '../context/AppContext';
-import { SERVICES, TESTIMONIALS, WHY_US } from '../data/seed';
+import { SERVICES, WHY_US } from '../data/seed';
 
 const HERO_IMG = 'https://images.pexels.com/photos/40600935/pexels-photo-40600935.jpeg';
 
@@ -45,7 +44,7 @@ export default function Home() {
             <SectionHeading eyebrow="Popular Cars" title="Most booked by our customers" text="Well-reviewed cars that are ready to rent." />
             <Link to="/cars" className="btn btn-outline">View all cars</Link>
           </div>
-          <div className="car-grid">
+          <div className="car-scroller">
             {popular.map((c) => <CarCard key={c.id} car={c} />)}
           </div>
         </div>
@@ -55,7 +54,7 @@ export default function Home() {
         <section className="section alt" style={{ paddingTop: 44, paddingBottom: 44 }}>
           <div className="container">
             <SectionHeading title="Recently viewed" />
-            <div className="car-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(280px, 1fr))' }}>
+            <div className="car-scroller">
               {recentCars.map((c) => <CarCard key={c.id} car={c} />)}
             </div>
           </div>
@@ -99,24 +98,6 @@ export default function Home() {
             <Link to="/offers" className="btn btn-outline">All offers</Link>
           </div>
           <OfferCards />
-        </div>
-      </section>
-
-      <section className="section">
-        <div className="container">
-          <SectionHeading center eyebrow="Testimonials" title="What our customers say" />
-          <div className="grid-3">
-            {TESTIMONIALS.slice(0, 3).map((t) => (
-              <figure className="quote" key={t.name} style={{ margin: 0 }}>
-                <Stars value={t.rating} />
-                <p>{t.text}</p>
-                <figcaption className="quote-who">
-                  <span className="avatar">{t.name.split(' ').map((n) => n[0]).join('')}</span>
-                  <span><strong>{t.name}</strong><small>{t.city}</small></span>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
         </div>
       </section>
 

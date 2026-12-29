@@ -71,6 +71,10 @@ export default function CarListing() {
   ];
   const filtersActive = chips.length > 0 || f.maxPrice < MAX_PRICE || f.q || f.onlyAvailable;
 
+  // With no filters, no search and no dates we show swipe rows grouped by car type.
+  const groupedView = !filtersActive && !hasDates;
+  const carTypes = [...new Set(results.map((c) => c.type))];
+
   // dates picked on the home page travel with the car links
   const carry = hasDates ? `?${new URLSearchParams({ pickup, ret, ...(location && { location }) }).toString()}` : '';
 
@@ -145,9 +149,27 @@ export default function CarListing() {
               <button className="btn btn-outline mt" onClick={() => setF({ ...EMPTY })}>Reset filters</button>
             </div>
           ) : (
-            <div className="car-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))' }}>
-              {results.map((c) => <CarCard key={c.id} car={c} query={carry} />)}
-            </div>
+            groupedView ? (
+              // No filters: show one swipe row per car type (SUV, Sedan...), tap a card to open it
+              carTypes.map((type) => {
+                const list = results.filter((c) => c.type === type);
+                return (
+                  <div className="car-row" key={type}>
+                    <div className="car-row-head">
+                      <h3>{type}</h3>
+                      <span className="muted">{list.length} cars · swipe →</span>
+                    </div>
+                    <div className="car-scroller">
+                      {list.map((c) => <CarCard key={c.id} car={c} query={carry} />)}
+                    </div>
+                  </div>
+                );
+              })
+            ) : (
+              <div className="car-grid" style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(290px, 1fr))' }}>
+                {results.map((c) => <CarCard key={c.id} car={c} query={carry} />)}
+              </div>
+            )
           )}
         </section>
       </div>
